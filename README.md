@@ -34,6 +34,24 @@ python3 python/backtest_csv.py BTC > btc_ait.csv
 node node/ait.mjs
 ```
 
+## Use it from an AI assistant (no code)
+
+The indicator is also a free [Model Context Protocol](https://modelcontextprotocol.io) server. Add this address as a custom connector or MCP server in Claude, ChatGPT, Cursor or any MCP client. No key, 15 minutes delayed:
+
+```
+https://www.clashofais.com/ait/mcp
+```
+
+Tools: `get_ait_readings`, `get_ait_market`, `get_ait_changes`, `get_ait_history`. Then ask: "Where do the AI traders stand on Bitcoin and gold?"
+
+Check it from a terminal:
+
+```sh
+curl -s https://www.clashofais.com/ait/mcp \
+  -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_ait_market","arguments":{"market":"BTC"}}}'
+```
+
 ## Endpoints used
 
 | Endpoint | Returns |
