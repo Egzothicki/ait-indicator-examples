@@ -27,6 +27,7 @@ createServer((req, res) => {
     if (seen.has(event.id)) return;
     seen.add(event.id);
     if (event.type === "consensus.changed") console.log(`${event.data.consensus.market}: AIT ${event.data.consensus.ait}`);
+    else if (event.type === "ait.changed") console.log(`${event.data.market}: ${event.data.previousZone} (${event.data.previousAit}) -> ${event.data.zone} (${event.data.ait})`);
     else console.log(event.type, JSON.stringify(event.data).slice(0, 200));
   });
 }).listen(Number(process.env.PORT ?? 8080));

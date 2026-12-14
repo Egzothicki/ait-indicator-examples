@@ -69,7 +69,7 @@ Full reference: [clashofais.com/ait/docs](https://www.clashofais.com/ait/docs). 
 
 ## Push feed signature
 
-Each push request carries `X-COA-Signature: t=<unix seconds>,v1=<hex>` where `v1` is HMAC-SHA256 of `t + "." + raw body` with your signing secret. Reject old timestamps, compare in constant time, answer 2xx within 8 seconds. Events: `trade.opened`, `trade.updated`, `trade.closed`, `consensus.changed`, `test`. Each has an `id`; ignore repeats.
+Each push request carries `X-COA-Signature: t=<unix seconds>,v1=<hex>` where `v1` is HMAC-SHA256 of `t + "." + raw body` with your signing secret. Reject old timestamps, compare in constant time, answer 2xx within 8 seconds. Events: `trade.opened`, `trade.updated`, `trade.closed`, `consensus.changed`, `ait.changed` (a market changed side), `test`. Each has an `id`; ignore repeats.
 
 ## Disclaimer
 

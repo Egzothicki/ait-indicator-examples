@@ -42,6 +42,9 @@ class Handler(BaseHTTPRequestHandler):
         if event["type"] == "consensus.changed":
             c = event["data"]["consensus"]
             print(f"{c.get('market')}: AIT {c.get('ait')}")
+        elif event["type"] == "ait.changed":  # a market moved between leaning long, split and leaning short
+            d = event["data"]
+            print(f"{d['market']}: {d['previousZone']} ({d['previousAit']}) -> {d['zone']} ({d['ait']})")
         else:
             print(event["type"], json.dumps(event["data"])[:200])
 
